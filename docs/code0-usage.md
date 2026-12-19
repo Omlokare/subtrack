@@ -53,3 +53,15 @@ These entries record the CodeZero interactions used while preparing the project.
 ## Remaining activities
 
 For each actual CodeZero interaction, record the task, prompt, suggestion, what you implemented, your independent verification and the outcome. Add entries as you work.
+
+## Local run observations — 20 December 2026
+
+The following checks were performed with coding assistance on the local device.
+
+- The API at `http://localhost:5000/api/health` returned HTTP 200 and `{"status":"ok","service":"subtrack-api"}`.
+- The Vite interface at `http://localhost:5173` loaded the Subscription overview and displayed “API connected”.
+- The subscription list returned zero records, so the dashboard displayed its empty state.
+- The Subscriptions view displayed its search control, and the Renewals view displayed the renewal schedule heading.
+- A headless Chrome check reported zero page errors during navigation.
+
+The running application was inspected without changing its records. To independently verify these observations, open the two development servers using the README instructions and check the same views in your browser. Add your own observations here after doing so.
