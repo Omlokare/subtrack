@@ -1,5 +1,7 @@
 # CodeZero usage
 
+These entries record the CodeZero interactions used while preparing the project. Some reviews and checks were performed with coding assistance. Before submitting, run the application and tests yourself and add your own observations to each entry.
+
 ## Activity 1 — Architecture planning
 
 **Task** — Asked CodeZero for a suggested MERN subscription tracker structure.
@@ -35,6 +37,18 @@
 **Verification** — A local startup check reported a successful MongoDB connection and the health endpoint returned HTTP 200. Repeat the check on your device and record your own observation.
 
 **Outcome** — The API starts after connecting to the local MongoDB service.
+
+## Activity 4 — API validation review
+
+**Prompt** — Review the subscription controller and routes for API validation and error handling issues. Explain findings only. Do not edit files or run commands.
+
+**CodeZero feedback** — The controller accepted ambiguous date formats such as `12/31/2026`. CodeZero also checked that ID validation and error middleware were wired into the request flow.
+
+**Decision** — The implementation now accepts ISO dates and checks that the calendar day exists. Ambiguous dates are rejected.
+
+**Verification** — Automated HTTP checks cover ambiguous and invalid calendar dates. The browser workflow and MongoDB CRUD checks also pass. Review these checks and repeat them yourself to record your observations.
+
+**Outcome** — API date handling is more predictable across clients.
 
 ## Remaining activities
 

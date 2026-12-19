@@ -1,66 +1,130 @@
 # SubTrack
 
-SubTrack is a MERN subscription tracker for monitoring recurring costs and renewal dates. It is being developed for the Frigga Cloud internship assessment.
+SubTrack is a subscription tracker for keeping recurring payments, monthly spending and renewal dates in one local workspace. It was built for the Frigga Cloud Software Developer Intern assessment.
 
-## Planned features
+![SubTrack overview with sample subscriptions](docs/screenshots/overview.png)
 
-- Add, view, edit, pause and delete subscriptions.
-- Show monthly spending and upcoming renewals.
-- Search and filter subscriptions by category and status.
+## Features
 
-## Architecture
+- Add, edit, pause, resume and delete subscriptions.
+- View monthly spending by currency, active subscription counts and renewals due within 30 days.
+- Explore spending by category and search or filter the subscription list.
+- Review the renewal schedule and open any subscription for editing.
+- Load optional sample records from the empty dashboard to demonstrate the interface.
+- Validate API requests and return consistent error responses.
 
-React will call the Express REST API over HTTP. Express will use Mongoose to read and write subscription records in MongoDB.
+## Technology and architecture
+
+React and Vite provide the interface. Express and Node.js expose the REST API. Mongoose validates and stores records in MongoDB.
 
 ```text
-client/                 React frontend dependencies
-server/
-  src/
-    config/             Database connection
-    controllers/        Request handlers
-    models/             MongoDB schemas
-    routes/             API routes
-    middleware/         Error handling
-    app.js              Express app configuration
-    server.js           Server entry point
-docs/code0-usage.md      CodeZero development notes
+React interface → /api/subscriptions → Express routes → controllers
+                                                        ↓
+                                                  Mongoose model
+                                                        ↓
+                                                     MongoDB
 ```
 
-## Setup
+```text
+client/src/             React pages, components, API client and styles
+client/scripts/         Browser workflow verification
+server/src/config/      MongoDB connection
+server/src/models/      Subscription schema and validation
+server/src/routes/      REST route definitions
+server/src/controllers/ Request handling and database operations
+server/src/middleware/ Error responses
+server/tests/           Backend tests
+docs/                   Screenshot, CodeZero notes and code walkthrough
+```
 
-Install Node.js and npm. From the project root, install the dependencies for each package.
+## Installation
+
+Use Node.js 24 and npm, and install and start [MongoDB Community Server](https://www.mongodb.com/docs/manual/administration/install-community-windows/) or provide an Atlas connection string. On Windows, `Get-Service MongoDB` checks the local service.
+
+From the repository root in PowerShell
 
 ```powershell
-Set-Location client
-npm install
-Set-Location ../server
-npm install
+Set-Location server
+npm ci
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+Set-Location ../client
+npm ci
 Set-Location ..
 ```
 
-## Development status
+Copy `.env.example` only when creating a new `.env`. The local default is `mongodb://127.0.0.1:27017/subtrack`. Set `MONGO_URI` and `PORT` in `server/.env` as needed. Keep credentials private.
 
-The Express API connects to MongoDB before starting and exposes a basic health endpoint. The React app still needs a Vite entry point. Subscription APIs are pending.
+## Run in development
 
-Next, add subscription APIs and build the React interface. Then test the workflows and add screenshots.
-
-## Run the API
-
-Install and start MongoDB Community Server locally. On Windows, check the service with `Get-Service MongoDB`. Copy `server/.env.example` to `server/.env` if you have not created it yet. The example points to the local `subtrack` database.
-
-From the project root, run
+Open two terminals from the repository root.
 
 ```powershell
+# Terminal 1
 Set-Location server
 npm run dev
 ```
 
-Open `http://localhost:5000/api/health` to see the health response. Stop the server with `Ctrl+C`. Set `PORT` in the server environment to use another port.
+```powershell
+# Terminal 2
+Set-Location client
+npm run dev
+```
+
+Open the URL printed by Vite, normally `http://localhost:5173`. Vite proxies `/api` to port 5000. If you change the API port, set `API_TARGET` in the client terminal to the matching URL before starting Vite.
+
+For a single server serving the built interface, run `npm run build` in `client`, then `npm start` in `server`. Open `http://localhost:5000`.
+
+## API
+
+| Method | Path | Result |
+| --- | --- | --- |
+| GET | `/api/health` | Process health |
+| GET | `/api/subscriptions` | List subscriptions |
+| POST | `/api/subscriptions` | Create a subscription |
+| GET | `/api/subscriptions/:id` | Read one subscription |
+| PATCH | `/api/subscriptions/:id` | Update supplied fields |
+| DELETE | `/api/subscriptions/:id` | Delete a subscription |
+
+Example request body
+
+```json
+{
+  "name": "Spotify",
+  "amount": 119,
+  "currency": "INR",
+  "billingCycle": "Monthly",
+  "category": "Entertainment",
+  "nextRenewalDate": "2027-01-10",
+  "status": "Active"
+}
+```
+
+Invalid input returns 400, missing records return 404, creation returns 201 and successful deletion returns 204. Supported currencies are INR, USD and EUR. Billing cycles are Monthly and Yearly.
+
+## Testing
+
+Run the backend unit and HTTP checks from `server`
+
+```powershell
+npm test
+```
+
+For the CRUD integration test, point `MONGO_TEST_URI` at a MongoDB instance. The test creates and removes a uniquely named test database.
+
+```powershell
+$env:MONGO_TEST_URI = 'mongodb://127.0.0.1:27017'
+npm test
+Remove-Item Env:MONGO_TEST_URI
+```
+
+From `client`, run `npm run build` for the production build. With Google Chrome and local MongoDB installed, `npm run test:ui` exercises the interface using a separate temporary database. Set `MONGO_TEST_URI` to use a different test instance. To regenerate the screenshot, set `CAPTURE_SCREENSHOT=1` before running the UI check.
 
 ## CodeZero experience
 
-See [CodeZero usage](docs/code0-usage.md) for the architecture discussion and the verification notes to complete. Record 3–5 actual activities during development.
+See [CodeZero usage](docs/code0-usage.md) for the prompts, feedback and verification notes. Review the entries and add your own observations before submission.
 
-## Configuration
+## Scope and limitations
 
-Keep the MongoDB connection string in a local server `.env` file. The Git ignore rules exclude `.env` files and `node_modules`.
+This is a single workspace application for local use. It has no user accounts or access controls, so do not expose it publicly without adding authentication and authorization. Renewal dates are entered and edited manually. The dashboard estimates monthly cost by dividing yearly amounts by 12 and keeps currencies separate. It does not process payments or send reminders.
+
+See the [code walkthrough](docs/walkthrough.md) for a guide to explaining the implementation.
