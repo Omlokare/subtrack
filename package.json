@@ -1,25 +1,10 @@
 {
-  "name": "codezero0",
+  "name": "subtrack",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "private": true,
+  "description": "MERN subscription tracker",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Omlokare/subtrack.git"
-  },
-  "keywords": [],
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/Omlokare/subtrack/issues"
-  },
-  "homepage": "https://github.com/Omlokare/subtrack#readme",
-  "dependencies": {
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "mongoose": "^9.13.6"
+    "url": "https://github.com/Omlokare/subtrack.git"
   }
 }

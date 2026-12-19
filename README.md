@@ -1,16 +1,16 @@
 # SubTrack
 
-SubTrack is a subscription tracker being built with the MERN stack for the Frigga Cloud internship assessment. The goal is to track recurring subscriptions, spending and renewal dates.
+SubTrack is a MERN subscription tracker for monitoring recurring costs and renewal dates. It is being developed for the Frigga Cloud internship assessment.
 
-## Current progress
+## Planned features
 
-- Created the Git repository and connected the GitHub remote.
-- Installed React and React DOM in `client`.
-- Added Express, Mongoose, dotenv and CORS to the root package.
-- Created the initial server folder structure.
-- Reviewed the architecture with CodeZero. Additional CodeZero activities and verification notes still need to be documented as they happen.
+- Add, view, edit, pause and delete subscriptions.
+- Show monthly spending and upcoming renewals.
+- Search and filter subscriptions by category and status.
 
-## Project structure
+## Architecture
+
+React will call the Express REST API over HTTP. Express will use Mongoose to read and write subscription records in MongoDB.
 
 ```text
 client/                 React frontend dependencies
@@ -23,28 +23,31 @@ server/
     middleware/         Error handling
     app.js              Express app configuration
     server.js           Server entry point
+docs/code0-usage.md      CodeZero development notes
 ```
 
 ## Setup
 
-Install Node.js and npm. From the project root, run the following commands to install the existing dependencies.
+Install Node.js and npm. From the project root, install the dependencies for each package.
 
 ```powershell
-npm install
 Set-Location client
+npm install
+Set-Location ../server
 npm install
 Set-Location ..
 ```
 
-## Next steps
+## Development status
 
-1. Initialize the React app with Vite.
-2. Implement the Express app and health endpoint.
-3. Connect MongoDB and validate subscription data.
-4. Implement subscription CRUD endpoints and the frontend dashboard.
-5. Test the workflows and document CodeZero activities with independent verification.
-6. Add screenshots and complete the setup and run instructions.
+The project has its dependencies and server file structure. The server files are empty and the React app still needs a Vite entry point. The application cannot run yet.
 
-The server source files currently contain the folder structure only. The application is not runnable yet.
+Next, implement the Express health endpoint, connect MongoDB, add subscription APIs and build the React interface. Then test the workflows and add screenshots and run instructions.
 
-Keep database credentials in a local `.env` file. Do not commit secrets or `node_modules`.
+## CodeZero experience
+
+See [CodeZero usage](docs/code0-usage.md) for the architecture discussion and the verification notes to complete. Record 3–5 actual activities during development.
+
+## Configuration
+
+Keep the MongoDB connection string in a local server `.env` file when implementing the database connection. The Git ignore rules exclude `.env` files and `node_modules`.
