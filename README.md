@@ -40,9 +40,20 @@ Set-Location ..
 
 ## Development status
 
-The project has its dependencies and server file structure. The server files are empty and the React app still needs a Vite entry point. The application cannot run yet.
+The Express API has a basic health endpoint. The React app still needs a Vite entry point. MongoDB integration and subscription APIs are pending.
 
-Next, implement the Express health endpoint, connect MongoDB, add subscription APIs and build the React interface. Then test the workflows and add screenshots and run instructions.
+Next, connect MongoDB, add subscription APIs and build the React interface. Then test the workflows and add screenshots.
+
+## Run the API
+
+From the project root, run
+
+```powershell
+Set-Location server
+npm run dev
+```
+
+Open `http://localhost:5000/api/health` to see the health response. Stop the server with `Ctrl+C`. Set `PORT` in the server environment to use another port.
 
 ## CodeZero experience
 
