@@ -40,11 +40,13 @@ Set-Location ..
 
 ## Development status
 
-The Express API has a basic health endpoint. The React app still needs a Vite entry point. MongoDB integration and subscription APIs are pending.
+The Express API connects to MongoDB before starting and exposes a basic health endpoint. The React app still needs a Vite entry point. Subscription APIs are pending.
 
-Next, connect MongoDB, add subscription APIs and build the React interface. Then test the workflows and add screenshots.
+Next, add subscription APIs and build the React interface. Then test the workflows and add screenshots.
 
 ## Run the API
+
+Install and start MongoDB Community Server locally. On Windows, check the service with `Get-Service MongoDB`. Copy `server/.env.example` to `server/.env` if you have not created it yet. The example points to the local `subtrack` database.
 
 From the project root, run
 
@@ -61,4 +63,4 @@ See [CodeZero usage](docs/code0-usage.md) for the architecture discussion and th
 
 ## Configuration
 
-Keep the MongoDB connection string in a local server `.env` file when implementing the database connection. The Git ignore rules exclude `.env` files and `node_modules`.
+Keep the MongoDB connection string in a local server `.env` file. The Git ignore rules exclude `.env` files and `node_modules`.

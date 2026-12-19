@@ -24,6 +24,18 @@
 
 **Outcome** — The basic endpoint responds successfully. CodeZero made no file edits during the review.
 
+## Activity 3 — Local MongoDB connection review
+
+**Prompt** — Review server/src/config/db.js and server/src/server.js for local MongoDB startup. Explain the connection flow and identify errors or improvements. Do not edit files or run commands.
+
+**CodeZero feedback** — CodeZero suggested considering retries for transient connection failures and ensuring the process terminates on fatal startup errors.
+
+**Decision** — Startup waits for Mongoose and reports failure with a nonzero exit code. Automatic retries can be considered when deploying the application.
+
+**Verification** — A local startup check reported a successful MongoDB connection and the health endpoint returned HTTP 200. Repeat the check on your device and record your own observation.
+
+**Outcome** — The API starts after connecting to the local MongoDB service.
+
 ## Remaining activities
 
 For each actual CodeZero interaction, record the task, prompt, suggestion, what you implemented, your independent verification and the outcome. Add entries as you work.
